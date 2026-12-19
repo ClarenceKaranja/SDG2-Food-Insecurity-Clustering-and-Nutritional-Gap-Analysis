@@ -1,0 +1,14 @@
+{
+  "year": 2024,
+  "countries": 109,
+  "kenya_insecure_2015": 50.7,
+  "kenya_insecure_last": 71.7,
+  "kenya_stunted_2015": 25.4,
+  "kenya_stunted_last": 17.9,
+  "kenya_hungry_2015": 21.2,
+  "kenya_hungry_last": 34.9,
+  "world_low_year": 2017,
+  "world_low": 7.2,
+  "world_last": 8.1,
+  "link_insecure_stunted": 0.74
+}

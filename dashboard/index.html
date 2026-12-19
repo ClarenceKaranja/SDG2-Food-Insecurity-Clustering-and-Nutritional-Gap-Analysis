@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDG 2: Do hunger and child stunting go together?</title>
+<meta name="description" content="Undernourishment, food insecurity and child stunting compared across countries, with World Bank data.">
+<meta name="theme-color" content="#0e0b16">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="goal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<header class="wrap">
+  <h1>Do hunger and child stunting go together?</h1>
+  <p class="finding" id="finding">Food insecurity and child stunting usually go together, but in Kenya they have moved apart since 2015: food insecurity rose from 51% to 72% while stunting fell from 25% to 18%.</p>
+  <p class="goal">Sustainable Development Goal 2, Zero Hunger. By Clarence Karanja.</p>
+  <noscript><p class="note">The charts need JavaScript. The same figures are in the results folder of this project.</p></noscript>
+</header>
+
+<section class="wrap" aria-labelledby="h-guess">
+  <div class="panel guess">
+    <div>
+      <h2 id="h-guess">Guess first</h2>
+      <p class="ask" id="ask"></p>
+      <div class="options" role="group" aria-labelledby="ask">
+        <button type="button" data-guess="rose" aria-pressed="false">It rose</button>
+        <button type="button" data-guess="same" aria-pressed="false">No change</button>
+        <button type="button" data-guess="fell" aria-pressed="false">It fell</button>
+      </div>
+    </div>
+    <p class="answer" id="answer" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-country">
+  <h2 id="h-country">Three measures, one country</h2>
+  <p class="lead">Undernourished means too few calories. Food insecure means running out of food, or skipping meals and cutting quality for lack of money. Stunted means a child is too short for their age.</p>
+  <div class="panel country">
+    <div class="field"><label for="country">Country</label><select id="country"></select></div>
+    <h3 id="country-name">Kenya</h3>
+    <p class="says" id="change" aria-live="polite"></p>
+    <div id="lines"></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-scatter">
+  <h2 id="h-scatter">Who is in a similar place?</h2>
+  <p class="lead">Each dot is a country. Further right means more people are food insecure; higher means more children are stunted. Choose a dot to see its closest matches.</p>
+  <div class="panel">
+    <div id="scatter"></div>
+    <p class="near" id="near"></p>
+    <p class="note" id="method"></p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-regions">
+  <h2 id="h-regions">The world lost ground after 2017</h2>
+  <p class="lead">Undernourishment reached its lowest point, 7.2% of the world, in 2017. In 2024 it was 8.1%.</p>
+  <div class="panel">
+    <div class="tools" id="regions-tools"></div>
+    <div id="regions"></div>
+    <p class="note" id="gap" hidden>The World Bank file has no food insecurity figure for Sub-Saharan Africa as a whole.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-src">
+  <h2 id="h-src">Sources and limits</h2>
+  <div class="src">
+    <ul>
+      <li>World Bank, World Development Indicators: undernourishment (SN.ITK.DEFC.ZS) and moderate or severe food insecurity (SN.ITK.MSFI.ZS), from the Food and Agriculture Organization; child stunting (SH.STA.STNT.ME.ZS), from UNICEF, WHO and the World Bank.</li>
+      <li id="dates"></li>
+      <li>Licence: CC BY 4.0.</li>
+    </ul>
+    <ul>
+      <li>Undernourishment and stunting are modelled estimates, so small yearly changes mean little.</li>
+      <li>The lowest undernourishment value published is 2.5%, which stands for “2.5% or fewer”.</li>
+      <li>Only countries with all three measures in 2024 are on the scatter chart. Some of the hungriest places are missing.</li>
+      <li>The charts show which things go together. They do not show what causes what.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Data: FAO, UNICEF, WHO and World Bank, through the World Bank, CC BY 4.0. Method, code and full tables: <a href="https://github.com/ClarenceKaranja/SDG2-Food-Insecurity-Clustering-and-Nutritional-Gap-Analysis">project repository</a>.</div></footer>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="goal.js"></script>
+</body>
+</html>

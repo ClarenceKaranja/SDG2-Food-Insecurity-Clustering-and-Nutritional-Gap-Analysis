@@ -1,17 +1,20 @@
+"""Refresh the World Bank files this project uses. Newer files will change the results."""
+import datetime
 
-import requests
-from io import BytesIO
-from zipfile import ZipFile
-import os
+import worldbank as wb
 
-url = 'https://api.worldbank.org/v2/en/indicator/SN.ITK.DEFC.ZS?downloadformat=csv'
-response = requests.get(url)
-if response.status_code == 200:
-    with ZipFile(BytesIO(response.content)) as z:
-        os.makedirs('data/raw_data', exist_ok=True)
-        for file in z.namelist():
-            if file.startswith('API_') and file.endswith('.csv'):  # Main data file
-                z.extract(file, 'data/raw_data')
-                print(f'Extracted {file} to data/raw_data/')
-else:
-    print('Download failed:', response.status_code)
+SERIES = ["SN.ITK.DEFC.ZS", "SN.ITK.MSFI.ZS", "SH.STA.STNT.ME.ZS"]
+
+
+def main():
+    """Download every raw file and record where it came from."""
+    wb.RAW.mkdir(parents=True, exist_ok=True)
+    for code in SERIES:
+        (wb.RAW / f"{code}.zip").write_bytes(wb.fetch(code))
+        print("downloaded", code)
+    today = datetime.date.today().isoformat()
+    wb.write_json(wb.ROOT / "data" / "sources.json", [wb.describe(code, today) for code in SERIES])
+
+
+if __name__ == "__main__":
+    main()
